@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garagem Premium</title>
+    <!-- Importando uma fonte mais moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='30' width='80' height='60' fill='%23333' stroke='%23fff' stroke-width='2'/><rect x='10' y='30' width='40' height='60' fill='%23555'/><rect x='50' y='30' width='40' height='60' fill='%23555'/><path d='M25 70 Q25 65 30 65 L70 65 Q75 65 75 70 L75 85 Q75 90 70 90 L30 90 Q25 90 25 85 Z' fill='%23007bff'/><circle cx='35' cy='85' r='5' fill='%23000'/><circle cx='65' cy='85' r='5' fill='%23000'/><circle cx='50' cy='20' r='8' fill='%23ffeb3b' opacity='0.8'/></svg>">
+</head>
+<body>
+
+    <div class="container">
+        <!-- SEÇÃO DE LOGIN E CADASTRO -->
+        <div id="auth-container">
+            <div class="form-wrapper" id="login-wrapper">
+                <h2>Acessar Garagem</h2>
+                <form id="login-form">
+                    <input type="text" id="login-username" placeholder="Usuário" required>
+                    <input type="password" id="login-password" placeholder="Senha" required>
+                    <button type="submit">Entrar</button>
+                </form>
+                <p>Não tem acesso? <a href="#" id="show-register">Crie uma conta</a></p>
+            </div>
+
+            <div class="form-wrapper" id="register-wrapper" style="display: none;">
+                <h2>Criar Acesso</h2>
+                <form id="register-form">
+                    <input type="text" id="register-username" placeholder="Crie um usuário" required>
+                    <input type="password" id="register-password" placeholder="Crie uma senha" required>
+                    <button type="submit">Registrar</button>
+                </form>
+                <p>Já tem uma conta? <a href="#" id="show-login">Faça Login</a></p>
+            </div>
+        </div>
+
+        <!-- APLICAÇÃO PRINCIPAL (DASHBOARD) -->
+        <div id="app-container" style="display: none;">
+            <header class="app-header">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Garage Door -->
+                        <rect x="10" y="30" width="80" height="60" fill="#333" stroke="#fff" stroke-width="2"/>
+                        <!-- Door Panels -->
+                        <rect x="10" y="30" width="40" height="60" fill="#555"/>
+                        <rect x="50" y="30" width="40" height="60" fill="#555"/>
+                        <!-- Car Silhouette -->
+                        <path d="M25 70 Q25 65 30 65 L70 65 Q75 65 75 70 L75 85 Q75 90 70 90 L30 90 Q25 90 25 85 Z" fill="#007bff"/>
+                        <!-- Wheels -->
+                        <circle cx="35" cy="85" r="5" fill="#000"/>
+                        <circle cx="65" cy="85" r="5" fill="#000"/>
+                        <!-- Light -->
+                        <circle cx="50" cy="20" r="8" fill="#ffeb3b" opacity="0.8"/>
+                    </svg>
+                    <h1>Garagem Premium</h1>
+                </div>
+                <div id="user-info">
+                    <span id="welcome-message"></span>
+                    <button id="logout-btn" class="btn-secondary">Sair</button>
+                </div>
+            </header>
+
+            <main id="dashboard">
+                <div class="grid-item garage-view">
+                    <div id="garage-container">
+                        <div class="garage-light"></div>
+                        <div id="garage-door">
+                            <div class="handle"></div>
+                        </div>
+                        <div id="car-area">
+                            <!-- Os veículos cadastrados aparecerão aqui -->
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button id="toggle-door-btn">Abrir Portão</button>
+                        <button id="admin-panel-btn" style="display: none;">Painel do Dono</button>
+                    </div>
+                </div>
+
+                <div class="grid-item card" id="vehicle-form-container">
+                    <h3>Adicionar Veículo</h3>
+                    <form id="vehicle-form" enctype="multipart/form-data">
+                        <input type="text" id="vehicle-brand" placeholder="Marca" required>
+                        <input type="text" id="vehicle-model" placeholder="Modelo" required>
+                        <input type="text" id="vehicle-plate" placeholder="Placa" required>
+                        <input type="file" id="vehicle-image" name="imagem" accept="image/*">
+                        <button type="submit">Cadastrar</button>
+                    </form>
+                </div>
+
+                <div class="grid-item card" id="alarm-widget">
+                    <h3>Sistema de Alarme</h3>
+                    <div class="alarm-controls">
+                        <button id="toggle-alarm-btn" class="alarm-btn">Ativar Alarme</button>
+                        <div class="alarm-status">
+                            <span id="alarm-status-text">DESATIVADO</span>
+                            <div id="alarm-indicator" class="alarm-indicator off"></div>
+                        </div>
+                    </div>
+                    <div id="alarm-alert" class="alarm-alert" style="display: none;">
+                        <span class="alarm-icon">🚨</span>
+                        <span id="alarm-message">ALARME ATIVADO!</span>
+                    </div>
+                </div>
+
+                <div class="grid-item card" id="weather-widget">
+                    <h3>Clima Local</h3>
+                    <p id="weather-info">Carregando...</p>
+                </div>
+            </main>
+            
+            <!-- PAINEL DO ADMIN (MODAL) -->
+            <div id="admin-modal-overlay" style="display: none;">
+                <div id="admin-panel">
+                    <h2>Informações dos Clientes</h2>
+                    <div id="admin-user-list"></div>
+                    <button id="close-admin-panel-btn">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

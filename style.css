@@ -1,0 +1,358 @@
+:root {
+    --bg-dark: #2c3e50;
+    --bg-medium: #34495e;
+    --text-light: #ecf0f1;
+    --primary-color: #1abc9c;
+    --primary-hover: #16a085;
+    --secondary-color: #e74c3c;
+    --border-color: #4a627a;
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* --- ESTILOS GERAIS --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 16px;
+}
+
+.container {
+    width: 95%;
+    max-width: 1400px;
+}
+
+/* --- ESTILOS DE AUTENTICAÇÃO --- */
+#auth-container {
+    background-color: var(--bg-medium);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 400px;
+    margin: auto;
+    border: 1px solid var(--border-color);
+}
+.form-wrapper h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+.form-wrapper input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    background: #2c3e50;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-light);
+    font-family: var(--font-family);
+    transition: all 0.3s ease;
+}
+.form-wrapper input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(26, 188, 156, 0.3);
+}
+.form-wrapper p {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+.form-wrapper a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* --- BOTÕES --- */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: var(--font-family);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(26, 188, 156, 0.2);
+}
+button.btn-secondary {
+    background-color: var(--secondary-color);
+}
+button.btn-secondary:hover {
+    background-color: #c0392b;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+}
+
+/* --- DASHBOARD DA APLICAÇÃO --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.app-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-header .logo svg {
+    filter: drop-shadow(0 0 5px rgba(255, 235, 59, 0.5));
+}
+
+.app-header .logo h1 {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: 600;
+    background: linear-gradient(45deg, #fff, #ffeb3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+#user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+#logout-btn {
+    width: auto;
+    padding: 8px 15px;
+}
+
+/* LAYOUT COM CSS GRID */
+#dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+    grid-template-areas:
+        "garage form alarm"
+        "garage weather alarm";
+}
+.garage-view { grid-area: garage; }
+#vehicle-form-container { grid-area: form; }
+#alarm-widget { grid-area: alarm; }
+#weather-widget { grid-area: weather; }
+
+.card {
+    background: var(--bg-medium);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.card h3 {
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    font-weight: 600;
+}
+.card input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #2c3e50;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-light);
+}
+
+/* --- A GARAGEM --- */
+.garage-view .controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+.garage-view .controls button {
+    width: 100%;
+}
+
+#garage-container {
+    width: 100%;
+    height: 400px;
+    background-color: #222;
+    border: 15px solid #4a4a4a;
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+    box-shadow: inset 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* LUZ INTERNA SUTIL */
+.garage-light {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 10px;
+    background: radial-gradient(ellipse at top, rgba(255, 255, 220, 0.4), transparent 70%);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+#garage-door.open + .garage-light { /* Não funciona, corrigido no JS */
+   /* A luz será controlada via JS para melhor efeito */
+}
+
+/* PORTÃO DE ENROLAR METÁLICO */
+#garage-door {
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(to bottom, 
+        #bdc3c7 0, #bdc3c7 10px, 
+        #95a5a6 10px, #95a5a6 20px,
+        #7f8c8d 20px, #7f8c8d 40px
+    );
+    background-size: 100% 40px; /* Altura de cada painel */
+    position: absolute;
+    bottom: 0;
+    transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Animação com "elasticidade" */
+}
+#garage-door.open {
+    transform: translateY(-101%);
+}
+.handle {
+    width: 100px;
+    height: 15px;
+    background-color: #636e72;
+    border-radius: 5px;
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.4);
+}
+#car-area {
+    padding: 30px;
+    color: #dfe6e9;
+}
+#car-area h4 {
+    color: var(--primary-color);
+}
+
+/* --- PAINEL ADMIN (MODAL) --- */
+#admin-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+#admin-panel {
+    background: var(--bg-medium);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+}
+#admin-panel h2 {
+    margin-bottom: 20px;
+}
+#admin-user-list div {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+#admin-user-list ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+#close-admin-panel-btn {
+    margin-top: 20px;
+    width: auto;
+    padding: 10px 20px;
+}
+
+/* --- SISTEMA DE ALARME --- */
+.alarm-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.alarm-btn {
+    background-color: var(--secondary-color);
+}
+
+.alarm-btn:hover {
+    background-color: #c0392b;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+}
+
+.alarm-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background: #2c3e50;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.alarm-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.alarm-indicator.off {
+    background-color: #7f8c8d;
+}
+
+.alarm-indicator.on {
+    background-color: #e74c3c;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+}
+
+.alarm-alert {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: rgba(231, 76, 60, 0.1);
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    text-align: center;
+    animation: blink 1s infinite;
+}
+
+.alarm-icon {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.5; }
+}
